@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshanya | Engineering & Development Portfolio</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono for code/tech accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        accent: {
+                            teal: '#2dd4bf',
+                            cyan: '#22d3ee',
+                            indigo: '#818cf8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles for Animations & Scrollbars -->
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2dd4bf;
+        }
+
+        /* Subtle Grid Background Pattern */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Typing Cursor Animation */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #2dd4bf;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Utility */
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Progress Bar Transition */
+        .skill-bar-fill {
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.95) translateY(10px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.open .modal-content {
+            transform: scale(1) translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-accent-teal/30 selection:text-accent-teal overflow-x-hidden">
+
+    <!-- Background Ambient Glows -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-accent-teal/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 bg-accent-indigo/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-teal to-accent-indigo flex items-center justify-center text-slate-950 font-bold text-xl shadow-lg shadow-accent-teal/20 group-hover:scale-105 transition-transform">
+                        L
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white">Lakshanya<span class="text-accent-teal">.</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="text-sm font-medium text-slate-300 hover:text-accent-teal transition-colors">About</a>
+                    <a href="#projects" class="text-sm font-medium text-slate-300 hover:text-accent-teal transition-colors">Projects</a>
+                    <a href="#skills" class="text-sm font-medium text-slate-300 hover:text-accent-teal transition-colors">Skills</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium text-white hover:border-accent-teal/50 transition-all">
+                        Contact Me
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-accent-teal hover:bg-slate-800/50 transition-colors">About</a>
+            <a href="#projects" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-accent-teal hover:bg-slate-800/50 transition-colors">Projects</a>
+            <a href="#skills" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-accent-teal hover:bg-slate-800/50 transition-colors">Skills</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-accent-teal bg-accent-teal/10 border border-accent-teal/20">Contact Me</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 bg-grid">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Hero Text -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass border border-accent-teal/20 text-accent-teal text-xs sm:text-sm font-mono">
+                            <span class="w-2 h-2 rounded-full bg-accent-teal animate-pulse"></span>
+                            Available for Collaborations & Projects
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
+                            Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-teal via-accent-cyan to-accent-indigo">Lakshanya</span>
+                        </h1>
+                        
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-medium text-slate-300 h-10 flex items-center justify-center lg:justify-start">
+                            <span class="font-mono text-slate-400 mr-2">&gt;</span>
+                            <span id="typed-text" class="text-white"></span>
+                            <span class="typing-cursor h-7 ml-1"></span>
+                        </div>
+                        
+                        <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            I combine hands-on embedded electronics with structured algorithmic thinking and modern web development to build practical, reliable, and intuitive engineering solutions.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#projects" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-accent-teal to-cyan-500 text-slate-950 font-bold text-center shadow-lg shadow-accent-teal/25 hover:shadow-accent-teal/40 hover:-translate-y-0.5 transition-all">
+                                Explore My Projects <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl glass border border-slate-700 text-white font-semibold text-center hover:border-accent-teal/50 hover:bg-slate-800/80 transition-all">
+                                Get in Touch
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual / Interactive Tech Card -->
+                    <div class="lg:col-span-5 hidden lg:block">
+                        <div class="relative mx-auto max-w-md">
+                            <!-- Decorative Back Card -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-accent-teal/20 to-accent-indigo/20 rounded-3xl blur-xl transform rotate-6"></div>
+                            <!-- Main Code Terminal Card -->
+                            <div class="relative glass rounded-3xl border border-slate-700/80 overflow-hidden shadow-2xl">
+                                <div class="flex items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-slate-800">
+                                    <div class="flex gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                        <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                        <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                    </div>
+                                    <span class="text-xs font-mono text-slate-400">lakshanya_profile.ino</span>
+                                </div>
+                                <div class="p-6 font-mono text-sm leading-relaxed space-y-1 text-slate-300">
+                                    <p><span class="text-accent-indigo">const char*</span> engineer = <span class="text-accent-teal">"Lakshanya"</span>;</p>
+                                    <p><span class="text-accent-indigo">String</span> focus[] = {</p>
+                                    <p class="pl-4"><span class="text-amber-300">"Embedded Systems"</span>,</p>
+                                    <p class="pl-4"><span class="text-amber-300">"Algorithms & Logic"</span>,</p>
+                                    <p class="pl-4"><span class="text-amber-300">"Web Development"</span></p>
+                                    <p>};</p>
+                                    <p class="pt-2"><span class="text-accent-indigo">void</span> <span class="text-cyan-400">setup</span>() {</p>
+                                    <p class="pl-4 text-slate-400">// Initialize hardware & mindset</p>
+                                    <p class="pl-4">Serial.begin(<span class="text-emerald-400">115200</span>);</p>
+                                    <p class="pl-4">pinMode(CURIOSITY, <span class="text-emerald-400">INPUT</span>);</p>
+                                    <p>}</p>
+                                    <p class="pt-2"><span class="text-accent-indigo">void</span> <span class="text-cyan-400">loop</span>() {</p>
+                                    <p class="pl-4">design(); build(); optimize();</p>
+                                    <p>}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <a href="#about" aria-label="Scroll to About" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-400 hover:text-accent-teal transition-colors animate-bounce">
+                <i class="fa-solid fa-chevron-down text-xl"></i>
+            </a>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                    <p class="font-mono text-accent-teal text-sm tracking-wider uppercase mb-2">01. About Me</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Hands-On Engineering & Problem Solving</h2>
+                    <div class="h-1 w-20 bg-gradient-to-r from-accent-teal to-accent-indigo mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6 reveal space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+                        <p>
+                            I am a passionate engineering student and builder who thrives at the intersection of <strong class="text-white">hardware, logic, and code</strong>. Whether I'm wiring sensors to an <span class="text-accent-teal font-mono text-sm">ESP32 DevKit</span> or mapping out complex algorithms using structured flowcharts and pseudocode, I enjoy breaking down real-world challenges into clear, solvable steps.
+                        </p>
+                        <p>
+                            My approach is fundamentally hands-on: prototype early, test thoroughly, and iterate until the solution is clean and efficient. I believe great engineering happens when theoretical computer science fundamentals meet practical, tangible execution.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+                            <div class="glass p-4 rounded-2xl border border-slate-800 text-center">
+                                <div class="text-2xl sm:text-3xl font-bold text-accent-teal mb-1">ESP32</div>
+                                <div class="text-xs text-slate-400">Embedded Focus</div>
+                            </div>
+                            <div class="glass p-4 rounded-2xl border border-slate-800 text-center">
+                                <div class="text-2xl sm:text-3xl font-bold text-accent-indigo mb-1">Logic</div>
+                                <div class="text-xs text-slate-400">Flowcharts & Algo</div>
+                            </div>
+                            <div class="glass p-4 rounded-2xl border border-slate-800 text-center col-span-2 sm:col-span-1">
+                                <div class="text-2xl sm:text-3xl font-bold text-cyan-400 mb-1">Web</div>
+                                <div class="text-xs text-slate-400">HTML / CSS / JS</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Cards -->
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+                        <div class="glass p-6 rounded-2xl border border-slate-800 hover:border-accent-teal/40 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-accent-teal/10 text-accent-teal flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Embedded Hardware</h3>
+                            <p class="text-sm text-slate-400">Interfacing microcontrollers, ultrasonic sensors, and buzzer modules using the Arduino IDE for responsive IoT prototypes.</p>
+                        </div>
+
+                        <div class="glass p-6 rounded-2xl border border-slate-800 hover:border-accent-indigo/40 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-accent-indigo/10 text-accent-indigo flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Algorithmic Design</h3>
+                            <p class="text-sm text-slate-400">Translating abstract problem statements into clear flowcharts, step-by-step pseudocode, and maintainable logic.</p>
+                        </div>
+
+                        <div class="glass p-6 rounded-2xl border border-slate-800 hover:border-cyan-400/40 transition-all group sm:col-span-2">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-400/10 text-cyan-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Frontend Web Interfaces</h3>
+                            <p class="text-sm text-slate-400">Building clean, responsive, and accessible user interfaces with modern HTML, CSS, and JavaScript to present engineering ideas clearly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Showcase Section -->
+        <section id="projects" class="py-24 bg-slate-900/40 border-y border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-3xl mx-auto mb-12">
+                    <p class="font-mono text-accent-teal text-sm tracking-wider uppercase mb-2">02. Portfolio</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Featured Projects & Coursework</h2>
+                    <p class="text-slate-400">A selection of embedded hardware prototypes, algorithmic design work, and web experiments.</p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="reveal flex flex-wrap justify-center gap-3 mb-12" id="project-filters">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-accent-teal text-slate-950 transition-all">
+                        All Projects
+                    </button>
+                    <button data-filter="embedded" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-slate-700 hover:border-accent-teal/50 transition-all">
+                        Embedded Electronics
+                    </button>
+                    <button data-filter="algorithms" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-slate-700 hover:border-accent-teal/50 transition-all">
+                        Algorithms & Flowcharts
+                    </button>
+                    <button data-filter="web" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-slate-700 hover:border-accent-teal/50 transition-all">
+                        Web Development
+                    </button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                    <!-- Project cards are rendered dynamically by JavaScript for clean state & modal handling -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                    <p class="font-mono text-accent-teal text-sm tracking-wider uppercase mb-2">03. Technical Stack</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Skills & Competencies</h2>
+                    <div class="h-1 w-20 bg-gradient-to-r from-accent-teal to-accent-indigo mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Animated Progress Bars -->
+                    <div class="reveal glass p-8 rounded-3xl border border-slate-800 space-y-6">
+                        <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                            <i class="fa-solid fa-sliders text-accent-teal"></i> Core Proficiency
+                        </h3>
+
+                        <!-- Skill 1 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <span class="text-slate-200">HTML5, CSS3 & JavaScript</span>
+                                <span class="text-accent-teal font-mono">85%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-accent-teal to-cyan-400 rounded-full" data-width="85%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 2 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <span class="text-slate-200">Arduino IDE & C/C++ Basics</span>
+                                <span class="text-accent-teal font-mono">80%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-accent-teal to-accent-indigo rounded-full" data-width="80%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 3 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <span class="text-slate-200">ESP32 DevKit & Sensor Interfacing</span>
+                                <span class="text-accent-teal font-mono">78%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-cyan-400 to-accent-indigo rounded-full" data-width="78%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 4 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <span class="text-slate-200">Algorithms, Flowcharts & Pseudocode</span>
+                                <span class="text-accent-teal font-mono">90%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-accent-indigo to-purple-400 rounded-full" data-width="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clean Tech Badges & Tools -->
+                    <div class="reveal glass p-8 rounded-3xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                                <i class="fa-solid fa-layer-group text-accent-indigo"></i> Tools & Technologies
+                            </h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-medium text-slate-200 hover:border-accent-teal/60 hover:text-accent-teal transition-colors">
+                                    <i class="fa-brands fa-html5 text-orange-400 mr-2"></i>HTML5
+                                </span>
+                                <span class="px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-medium text-slate-200 hover:border-accent-teal/60 hover:text-accent-teal transition-colors">
+                                    <i class="fa-brands fa-css3-alt text-blue-400 mr-2"></i>CSS3 / Tailwind
+                                </span>
+                                <span class="px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-medium text-slate-200 hover:border-accent-teal/60 hover:text-accent-teal transition-colors">
+                                    <i class="fa-brands fa-js text-yellow-400 mr-2"></i>JavaScript (ES6+)
+                                </span>
+                                <span class="px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-medium text-slate-200 hover:border-accent-teal/60 hover:text-accent-teal transition-colors">
+                                    <i class="fa-solid fa-microchip text-accent-teal mr-2"></i>ESP32 DevKit
+                                </span>
+                                <span class="px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-medium text-slate-200 hover:border-accent-teal/60 hover:text-accent-teal transition-colors">
+                                    <i class="fa-solid fa-infinity text-cyan-400 mr-2"></i>Arduino IDE
+                                </span>
+                                <span class="px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-medium text-slate-200 hover:border-accent-teal/60 hover:text-accent-teal transition-colors">
+                                    <i class="fa-solid fa-wave-square text-emerald-400 mr-2"></i>HC-SR04 Ultrasonic
+                                </span>
+                                <span class="px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-medium text-slate-200 hover:border-accent-teal/60 hover:text-accent-teal transition-colors">
+                                    <i class="fa-solid fa-volume-high text-rose-400 mr-2"></i>Buzzer Modules
+                                </span>
+                                <span class="px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-medium text-slate-200 hover:border-accent-teal/60 hover:text-accent-teal transition-colors">
+                                    <i class="fa-solid fa-diagram-project text-accent-indigo mr-2"></i>Flowchart Design
+                                </span>
+                                <span class="px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-medium text-slate-200 hover:border-accent-teal/60 hover:text-accent-teal transition-colors">
+                                    <i class="fa-solid fa-list-ol text-purple-400 mr-2"></i>Pseudocode
+                                </span>
+                                <span class="px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-medium text-slate-200 hover:border-accent-teal/60 hover:text-accent-teal transition-colors">
+                                    <i class="fa-brands fa-git-alt text-orange-500 mr-2"></i>Git & GitHub
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 text-sm text-slate-400 flex items-start gap-3">
+                            <i class="fa-solid fa-lightbulb text-accent-teal mt-1"></i>
+                            <p>Always learning and expanding into IoT cloud dashboards, microcontroller communication protocols, and responsive frontend architectures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-slate-900/40 border-t border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                    <p class="font-mono text-accent-teal text-sm tracking-wider uppercase mb-2">04. Get in Touch</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Let's Build Something Together</h2>
+                    <p class="text-slate-400">Have a question about one of my projects, or want to collaborate? Send me a message below.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-5 reveal space-y-6">
+                        <div class="glass p-6 rounded-2xl border border-slate-800 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent-teal/10 text-accent-teal flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-mono text-slate-400">Email</div>
+                                <a href="mailto:lakshanya.dev@example.com" class="text-white font-medium hover:text-accent-teal transition-colors">lakshanya.dev@example.com</a>
+                            </div>
+                        </div>
+
+                        <div class="glass p-6 rounded-2xl border border-slate-800 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent-indigo/10 text-accent-indigo flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-mono text-slate-400">Location</div>
+                                <div class="text-white font-medium">Tamil Nadu, India</div>
+                            </div>
+                        </div>
+
+                        <div class="glass p-6 rounded-2xl border border-slate-800">
+                            <div class="text-xs font-mono text-slate-400 mb-4">Connect Online</div>
+                            <div class="flex gap-4">
+                                <a href="#" aria-label="GitHub" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-accent-teal hover:text-slate-950 flex items-center justify-center text-lg transition-all">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                                <a href="#" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-accent-teal hover:text-slate-950 flex items-center justify-center text-lg transition-all">
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" aria-label="CodePen" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-accent-teal hover:text-slate-950 flex items-center justify-center text-lg transition-all">
+                                    <i class="fa-brands fa-codepen"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form with Validation -->
+                    <div class="lg:col-span-7 reveal">
+                        <form id="contact-form" novalidate class="glass p-8 rounded-3xl border border-slate-800 space-y-5">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" placeholder="e.g., Arjun Kumar" class="w-full px-4 py-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-accent-teal transition-colors">
+                                <p id="name-error" class="hidden text-xs text-rose-400 mt-1.5"><i class="fa-solid fa-circle-exclamation mr-1"></i>Please enter your name (at least 2 characters).</p>
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="you@example.com" class="w-full px-4 py-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-accent-teal transition-colors">
+                                <p id="email-error" class="hidden text-xs text-rose-400 mt-1.5"><i class="fa-solid fa-circle-exclamation mr-1"></i>Please enter a valid email address.</p>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Tell me about your project or question..." class="w-full px-4 py-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-accent-teal transition-colors resize-none"></textarea>
+                                <p id="message-error" class="hidden text-xs text-rose-400 mt-1.5"><i class="fa-solid fa-circle-exclamation mr-1"></i>Please write a message (at least 10 characters).</p>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-accent-teal to-cyan-500 text-slate-950 font-bold hover:shadow-lg hover:shadow-accent-teal/25 transition-all flex items-center justify-center gap-2">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+
+                            <!-- Inline Status Message Box (No alert()) -->
+                            <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-lg"></i>
+                                <span>Thank you! Your message has been validated and sent successfully.</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-8 text-center text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; <span id="current-year"></span> Lakshanya. Built with HTML, CSS & JavaScript.</p>
+            <a href="#home" class="text-slate-400 hover:text-accent-teal transition-colors flex items-center gap-2">
+                Back to top <i class="fa-solid fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="modal-content glass w-full max-w-2xl rounded-3xl border border-slate-700 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="relative p-6 sm:p-8 border-b border-slate-800 bg-slate-900/60">
+                <button id="close-modal" aria-label="Close modal" class="absolute top-6 right-6 w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-accent-teal/10 text-accent-teal border border-accent-teal/20 mb-3"></span>
+                <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-white pr-10"></h3>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <div>
+                    <h4 class="text-sm font-mono uppercase text-slate-400 mb-2">Overview</h4>
+                    <p id="modal-description" class="text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-mono uppercase text-slate-400 mb-2">Key Highlights & Implementation</h4>
+                    <ul id="modal-highlights" class="space-y-2 text-slate-300 text-sm"></ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-mono uppercase text-slate-400 mb-3">Technologies Used</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set dynamic year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                menuIcon.className = isOpen ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.className = 'fa-solid fa-bars text-xl';
+                });
+            });
+
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('glass', 'border-slate-800/80', 'shadow-lg');
+                    navbar.classList.remove('border-transparent');
+                } else {
+                    navbar.classList.remove('glass', 'border-slate-800/80', 'shadow-lg');
+                    navbar.classList.add('border-transparent');
+                }
+            });
+
+            // 2. Dynamic Typing Effect in Hero
+            const typedTextEl = document.getElementById('typed-text');
+            const phrases = [
+                'Embedded Systems Builder',
+                'Problem Solver & Programmer',
+                'Frontend Web Developer',
+                'ESP32 & Arduino Enthusiast'
+            ];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function typeEffect() {
+                const currentPhrase = phrases[phraseIndex];
+                if (isDeleting) {
+                    typedTextEl.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typedTextEl.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 45 : 85;
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    typeSpeed = 1800; // Pause at end
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typeSpeed = 400; // Pause before next word
+                }
+
+                setTimeout(typeEffect, typeSpeed);
+            }
+            typeEffect();
+
+            // 3. Projects Data & Interactive Filtering + Modal
+            const projectsData = [
+                {
+                    id: 'esp32-ultrasonic',
+                    title: 'ESP32 Proximity Alert System',
+                    category: 'embedded',
+                    categoryLabel: 'Embedded Electronics',
+                    icon: 'fa-solid fa-satellite-dish',
+                    shortDesc: 'Distance-sensing alert system built with an ESP32 DevKit, HC-SR04 ultrasonic sensor, and active buzzer module programmed in Arduino IDE.',
+                    fullDesc: 'A hands-on embedded electronics prototype designed to detect obstacles in real time and provide immediate audible feedback. Using pulse-width timing from the ultrasonic sensor, the ESP32 calculates precise distance in centimeters and triggers modulated buzzer alerts as objects cross safety thresholds.',
+                    highlights: [
+                        'Programmed in Arduino IDE using C/C++ with non-blocking timing logic.',
+                        'Calculated accurate distance measurements using speed-of-sound echo duration.',
+                        'Configured dynamic buzzer frequency/beeping intervals based on proximity zones.',
+                        'Structured Serial Monitor output for real-time debugging and calibration.'
+                    ],
+                    tags: ['ESP32 DevKit', 'Arduino IDE', 'HC-SR04 Ultrasonic', 'Buzzer Module', 'C/C++']
+                },
+                {
+                    id: 'algo-flowcharts',
+                    title: 'Algorithms & Flowchart Coursework',
+                    category: 'algorithms',
+                    categoryLabel: 'Algorithms & Flowcharts',
+                    icon: 'fa-solid fa-diagram-project',
+                    shortDesc: 'A structured collection of problem-solving flowcharts and clean pseudocode covering sorting, searching, and conditional logic.',
+                    fullDesc: 'Focused academic coursework translating complex real-world and mathematical problems into step-by-step visual flowcharts and language-agnostic pseudocode. Emphasizes edge-case handling, loop efficiency, and clear logical branching before writing production code.',
+                    highlights: [
+                        'Designed standard ANSI flowcharts for decision trees and iterative loops.',
+                        'Authored readable pseudocode for linear/binary search and basic sorting.',
+                        'Analyzed input validation paths and boundary conditions systematically.',
+                        'Verified logic traces using dry-run tables for multiple test cases.'
+                    ],
+                    tags: ['Algorithms', 'Flowcharts', 'Pseudocode', 'Problem Solving', 'Logic Design']
+                },
+                {
+                    id: 'personal-portfolio',
+                    title: 'Interactive Engineering Portfolio',
+                    category: 'web',
+                    categoryLabel: 'Web Development',
+                    icon: 'fa-solid fa-laptop-code',
+                    shortDesc: 'A modern, responsive dark-themed personal portfolio featuring dynamic typing, category filters, modal views, and form validation.',
+                    fullDesc: 'Built from scratch with semantic HTML, modern CSS (Tailwind), and vanilla JavaScript. Designed to be fast, accessible, and responsive across mobile, tablet, and desktop screens while showcasing both hardware and software projects.',
+                    highlights: [
+                        'Implemented IntersectionObserver for smooth scroll-reveal animations and skill bars.',
+                        'Built accessible modal detail views with keyboard Escape-key support.',
+                        'Created client-side contact form validation with clear inline error feedback.',
+                        'Ensured mobile-first responsiveness and fluid touch targets.'
+                    ],
+                    tags: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS', 'Responsive UI']
+                }
+            ];
+
+            const projectsGrid = document.getElementById('projects-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            function renderProjects(filter = 'all') {
+                projectsGrid.innerHTML = '';
+                const filtered = filter === 'all' 
+                    ? projectsData 
+                    : projectsData.filter(p => p.category === filter);
+
+                filtered.forEach(project => {
+                    const card = document.createElement('article');
+                    card.className = 'glass rounded-3xl border border-slate-800 hover:border-accent-teal/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 group';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-800/90 text-accent-teal flex items-center justify-center text-xl group-hover:bg-accent-teal group-hover:text-slate-950 transition-colors">
+                                    <i class="${project.icon}"></i>
+                                </div>
+                                <span class="text-xs font-mono px-3 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700">${project.categoryLabel}</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3 group-hover:text-accent-teal transition-colors">${project.title}</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-5">${project.shortDesc}</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                ${project.tags.slice(0, 3).map(tag => `<span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-900/90 text-accent-teal/90 border border-slate-800">${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                        <button data-id="${project.id}" class="open-modal-btn w-full py-3 rounded-xl bg-slate-800/90 hover:bg-accent-teal text-white hover:text-slate-950 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            View Project Details <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    `;
+                    projectsGrid.appendChild(card);
+                });
+
+                // Attach modal triggers
+                document.querySelectorAll('.open-modal-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const proj = projectsData.find(p => p.id === btn.dataset.id);
+                        if (proj) openModal(proj);
+                    });
+                });
+            }
+
+            // Initial Render
+            renderProjects();
+
+            // Filter button clicks
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-accent-teal', 'text-slate-950', 'active');
+                        b.classList.add('glass', 'text-slate-300');
+                    });
+                    btn.classList.add('bg-accent-teal', 'text-slate-950', 'active');
+                    btn.classList.remove('glass', 'text-slate-300');
+                    renderProjects(btn.dataset.filter);
+                });
+            });
+
+            // Modal Logic
+            const modal = document.getElementById('project-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+
+            function openModal(project) {
+                document.getElementById('modal-category').textContent = project.categoryLabel;
+                document.getElementById('modal-title').textContent = project.title;
+                document.getElementById('modal-description').textContent = project.fullDesc;
+                
+                document.getElementById('modal-highlights').innerHTML = project.highlights
+                    .map(h => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-accent-teal mt-1 text-xs"></i><span>${h}</span></li>`)
+                    .join('');
+                
+                document.getElementById('modal-tags').innerHTML = project.tags
+                    .map(t => `<span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-slate-800 text-accent-teal border border-slate-700">${t}</span>`)
+                    .join('');
+
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+            });
+
+            // 4. Scroll Reveal & Skill Bar Animation Observer
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Animate skill bars if inside this element
+                        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                            bar.style.width = bar.dataset.width;
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // 5. Contact Form Validation
+            const contactForm = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            const nameError = document.getElementById('name-error');
+            const emailError = document.getElementById('email-error');
+            const messageError = document.getElementById('message-error');
+            const formSuccess = document.getElementById('form-success');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+                formSuccess.classList.add('hidden');
+
+                // Name check
+                if (nameInput.value.trim().length < 2) {
+                    nameError.classList.remove('hidden');
+                    nameInput.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    nameError.classList.add('hidden');
+                    nameInput.classList.remove('border-rose-500');
+                }
+
+                // Email check
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailInput.value.trim())) {
+                    emailError.classList.remove('hidden');
+                    emailInput.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    emailError.classList.add('hidden');
+                    emailInput.classList.remove('border-rose-500');
+                }
+
+                // Message check
+                if (messageInput.value.trim().length < 10) {
+                    messageError.classList.remove('hidden');
+                    messageInput.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    messageError.classList.add('hidden');
+                    messageInput.classList.remove('border-rose-500');
+                }
+
+                if (isValid) {
+                    formSuccess.classList.remove('hidden');
+                    contactForm.reset();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
